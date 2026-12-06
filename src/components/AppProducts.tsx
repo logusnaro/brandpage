@@ -71,7 +71,9 @@ const dayByBabyClips: FilmClip[] = [
 ];
 
 function neighborClips(hero: string): FilmClip[] {
-  const app = /^\/apps-art\/(memogrip|goodgo|bookbap)-room-v[23]\.webp$/.exec(hero)?.[1];
+  const app = hero === "/apps-art/sortnote-room-v1.webp"
+    ? "sortnote"
+    : /^\/apps-art\/(memogrip|goodgo|bookbap)-room-v[23]\.webp$/.exec(hero)?.[1];
   if (!app) return [];
   return [
     { kind: "intro", ko: "짧은 소개", en: "Short introduction", seconds: 20, aspect: "landscape" as const },
@@ -155,6 +157,7 @@ function StoreGlyph({ platform }: { platform: string }) {
 
 function FeatureGlyph({ index, app }: { index: number; app: string }) {
   const appPaths: Record<string, string[]> = {
+    sortnote: ["M4 20h4L20 8l-4-4L4 16v4ZM13 7l4 4", "M4 6h16M4 12h12M4 18h8", "M3 4h14v11H3V4Zm2 15h10m-5-4v4M19 9h3v12h-6V9h3"],
     memogrip: ["M4 20h4L20 8l-4-4L4 16v4ZM13 7l4 4", "M3 6h7l2 3h9v11H3V6Z", "M3 4h14v11H3V4Zm2 15h10m-5-4v4M19 9h3v12h-6V9h3"],
     goodgo: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l4 2", "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16", "M4 6h3m3 0h10M4 12h3m3 0h10M4 18h3m3 0h10"],
     bookbap: ["M12 5C8 3 5 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3-1-6-1-10 1Zm0 0v15", "M4 6h6v6H4V6Zm10 0h6v6h-6V6ZM10 12c0 4-2 6-6 6m16-6c0 4-2 6-6 6", "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"],
@@ -317,6 +320,7 @@ function productAppIcon(product: Product) {
     innerbrary: "bookbap",
     bookbap: "bookbap",
     callkeep: "callkeep",
+    sortnote: "sortnote",
   } as Record<string, string>)[rawName];
   return slug ? `/apps-art/${slug}-app-icon.png` : null;
 }
@@ -466,7 +470,8 @@ export function ProductShowcase({
   const name = productName(product, locale);
   const room = appRoom(product);
   const appSlug = /^\/apps-art\/(memogrip|goodgo|bookbap)-room-v[23]\.webp$/.exec(room.hero)?.[1]
-    || (room.hero === "/apps-art/callkeep-characters-phone-concept.png" ? "callkeep" : undefined);
+    || (room.hero === "/apps-art/callkeep-characters-phone-concept.png" ? "callkeep" : undefined)
+    || (room.hero === "/apps-art/sortnote-room-v1.webp" ? "sortnote" : undefined);
   const memogrip = appSlug === "memogrip";
   const goodgo = appSlug === "goodgo";
   const callkeep = appSlug === "callkeep";
@@ -478,7 +483,7 @@ export function ProductShowcase({
     : detail?.heroImage?.asset
     ? urlFor(detail.heroImage).width(2000).url()
     : room.hero;
-  const mascot = goodgo
+  const mascot = appSlug === "sortnote" ? "/mascot/sortnote-sorty.webp" : goodgo
     ? "/apps-art/goodgo-jeony-v3.png"
     : product.mascotImage?.asset
     ? urlFor(product.mascotImage).width(500).url()
@@ -738,6 +743,9 @@ export function ProductShowcase({
                     ? "재생이 어려우면 아래 링크로 영상을 열어주세요."
                     : "If playback fails, open the video using the link below."}
                 </p>
+              ) : null}
+              {appSlug === "sortnote" && clip.url?.startsWith("/films/apps-2026-10-06/sortnote-") ? (
+                <small>Music: <a href="https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree by Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Edited for length and volume</small>
               ) : null}
               <div className="app-room-video-tools"><a
                 className="film-video-direct"

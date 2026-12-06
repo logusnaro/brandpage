@@ -1,11 +1,14 @@
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'public/films/apps-2026-10-06'),work=path.join(root,'artifacts/app-films-2026-10-06');
-const {apps,jobs}=require(path.join(out,'storyboard.js')),fps=24;
+const {apps,jobs:allJobs}=require(path.join(out,'storyboard.js')),fps=24;
+const selectedApp=process.argv[2];
+const jobs=selectedApp?allJobs.filter(job=>job.app===selectedApp):allJobs;
+if(!jobs.length)throw Error(`Unknown film app: ${selectedApp}`);
 const ff='C:/Users/jkhon/.codex/visualizations/2026/08/23/01a02efd-8933-7fb1-8295-35c1cad10105/intro-video-runtime/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe';
 const exe='C:/Users/jkhon/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
 async function run(args){const p=spawn(ff,['-hide_banner','-loglevel','error',...args]);let error='';p.stderr.on('data',d=>error+=d);p.stdout.resume();const [code]=await once(p,'close');if(code)throw Error(error||'ffmpeg failed '+code);return error}
 function timestamp(sec){const ms=Math.round(sec*1000);return [Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(n=>String(n).padStart(2,'0')).join(':')+','+String(ms%1000).padStart(3,'0')}
-(async()=>{fs.mkdirSync(work,{recursive:true});const browser=await chromium.launch({headless:true,executablePath:exe});const results=[];let cursor=0;
+(async()=>{fs.mkdirSync(work,{recursive:true});const browser=await chromium.launch({headless:true,executablePath:exe});const manifest=path.join(out,'manifest.json');const results=selectedApp&&fs.existsSync(manifest)?JSON.parse(fs.readFileSync(manifest,'utf8')).filter(row=>row.app!==selectedApp):[];let cursor=0;
  try{await Promise.all(Array.from({length:2},async()=>{const page=await browser.newPage();await page.goto('http://127.0.0.1:8780/films/apps-2026-10-06/movie.html');await page.evaluate(()=>window.ready);
   while(cursor<jobs.length){const job=jobs[cursor++],filename=job.key+'.mp4',target=path.join(out,filename),silent=path.join(work,job.key+'-silent.mp4');
    console.log('START '+job.key);const p=spawn(ff,['-hide_banner','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-framerate',String(fps),'-i','pipe:0','-an','-vf','scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','fast','-crf','19','-threads','2','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',silent]);let errors='';p.stderr.on('data',d=>errors+=d);const closed=once(p,'close');p.stdin.on('error',()=>{});

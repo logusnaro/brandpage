@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:07,000
+Write a quick note.
+Type a thought in the input at the bottom.
+
+2
+00:00:07,000 --> 00:00:14,000
+See what’s coming.
+Find schedules and tasks in your planner.
+
+3
+00:00:14,000 --> 00:00:21,000
+Group related ideas.
+Keep ideas in folders so you can build on them.
+
+4
+00:00:21,000 --> 00:00:28,000
+Keep what matters.
+Revisit reflections, moods, and journal entries.
+
+5
+00:00:28,000 --> 00:00:35,000
+Find a past thought.
+Search your archive or opt in to AI organization.

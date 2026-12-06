@@ -1,6 +1,18 @@
 /* Deterministic, reusable film timelines. Screens contain local example data only. */
 const scene=(tag,title,body,image,screen=false)=>({tag,title,body,image,screen});
 const apps={
+ sortnote:{name:'SortNote',accent:'#7b6ca8',bg:'#f6f0e5',music:'Reunion Familiar - Luna Cantina.mp3',hero:'/apps-art/sortnote-room-v1.webp',
+ intro:[
+  scene('SortNote','Jot it down.','Capture a thought the moment it comes to you.','/apps-art/sortnote-room-v1.webp'),
+  scene('Quick capture','Start with one line.','Write a plan, a task, or a thought.','sortnote-home',true),
+  scene('On-device sorting','Find it in its place.','SortNote groups your notes as you save them.','sortnote-planner',true),
+  scene('Available on the web','Make room for ideas.','English, Japanese, Spanish, and Korean.','/apps-art/sortnote-feature-3.webp')],
+ guide:[
+  scene('01 / Capture','Write a quick note.','Type a thought in the input at the bottom.','sortnote-home',true),
+  scene('02 / Plan','See what’s coming.','Find schedules and tasks in your planner.','sortnote-planner',true),
+  scene('03 / Ideas','Group related ideas.','Keep ideas in folders so you can build on them.','sortnote-idea',true),
+  scene('04 / Notes','Keep what matters.','Revisit reflections, moods, and journal entries.','sortnote-note',true),
+  scene('05 / History','Find a past thought.','Search your archive or opt in to AI organization.','sortnote-history',true)]},
  memogrip:{name:'MemoGrip',accent:'#84632e',bg:'#f6f0e5',music:'Toys Are Us - Blue Deer Studio.mp3',hero:'/apps-art/memogrip-room-v2.webp',
  intro:[
   scene('생각을 놓치지 않는 방법','떠오를 때,\n일단 적어요.','정리부터 고민하지 않아도 괜찮아요.','/apps-art/memogrip-room-v2.webp'),

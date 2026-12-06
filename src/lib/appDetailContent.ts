@@ -12,6 +12,22 @@ type Room = {
 };
 const text = (ko: string, en: string): LocalizedText => ({ ko, en });
 const rooms: Record<string, Room> = {
+  sortnote: {
+    hero: "/apps-art/sortnote-room-v1.webp",
+    headline: text("한 줄만 적어요.\n정리는 SortNote가.", "Jot it down.\nSortNote sorts it out."),
+    intro: text(
+      "한 줄을 적으면 기기에서 일정, 할 일, 아이디어, 노트로 자동 분류해요. 한국어·영어·일본어·스페인어를 지원합니다.",
+      "Write a line and SortNote sorts it on your device into schedules, tasks, ideas, or notes. Available in English, Japanese, Spanish, and Korean.",
+    ),
+    videoHeading: text("적어둔 생각을\n필요할 때 바로 찾으세요.", "Find the right note\nwhen you need it."),
+    videoBody: text("한 줄을 적으면 일정, 할 일, 아이디어, 노트로 정리돼요. 영상에서 입력부터 다시 찾기까지 확인해 보세요.", "Write a line and SortNote organizes it into schedules, tasks, ideas, or notes. See how to capture a thought and find it again."),
+    featureHeading: text("기록부터 정리까지", "From capture to clarity"),
+    features: [
+      { title: text("한 줄로 기록", "Capture in one line"), body: text("떠오르는 순간에 빠르게 남겨요.", "Write a quick note as soon as a thought comes to mind."), image: "/apps-art/sortnote-feature-1.webp" },
+      { title: text("메모 자동 분류", "Sort notes automatically"), body: text("기기에서 메모를 분류해 일정과 생각을 한눈에 보여줘요.", "On-device sorting helps you find plans and ideas at a glance."), image: "/apps-art/sortnote-feature-2.webp" },
+      { title: text("웹에서도 사용", "Use it on the web"), body: text("브라우저에서도 SortNote를 열 수 있어요.", "Open SortNote in your browser, too."), image: "/apps-art/sortnote-feature-3.webp" },
+    ],
+  },
   daybybaby: {
     hero: "/apps-art/daybybaby-room-v1.webp",
     headline: text(

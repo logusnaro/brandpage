@@ -301,7 +301,7 @@ export function ProductCollectionHeader({ locale, directory = false, description
 function collectionArt(product: Product) {
   const rawName = (product.name || product.displayName).toLowerCase().replace(/[^a-z0-9]/g, "");
   if (rawName === "readygo" || rawName === "goodgo") {
-    return { src: "/apps-art/goodgo-jeony-v3.png", mascot: true };
+    return { src: "/apps-art/goodgo-v1.webp", mascot: false };
   }
   if (rawName === "callkeep") {
     return { src: "/apps-art/callkeep-characters-phone-concept.png", mascot: false };

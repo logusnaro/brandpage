@@ -54,17 +54,13 @@ export const launchCatalogue: Product[] = [
     descriptionI18n: { ko: "한 줄만 적으면 일정, 할 일, 아이디어, 노트로 정리해요.", en: "Jot a thought and see it organized into schedules, tasks, ideas, or notes." },
     categoryI18n: { ko: "메모 · 자동 분류", en: "Notes & auto-sorting" },
     localImage: "/apps-art/sortnote-v1.webp",
-    platforms: [
-      { _key: "android", platform: "android", status: "planned" },
-      { _key: "web", platform: "web", status: "available", url: "https://logus-sortnote.web.app" },
-    ],
+    platforms: [],
   },
 ];
 
 // Founder decision, 2026-10-04: Android during 2026; iOS targeted for early 2027.
 // Toss is a separate partial-feature mini-app initiative, not a promise for every app.
 for (const product of launchCatalogue) {
-  if (product.name === "sortnote") continue;
   const dayByBaby = product.name === "daybybaby";
   if (product.name === "callkeep") {
     product.platforms = [
@@ -84,6 +80,7 @@ const aliases: Record<string, string> = {
   readygo: "goodgo", goodgo: "goodgo",
   innerbrary: "bookbap", bookbap: "bookbap",
   callkeep: "callkeep",
+  sortnote: "sortnote",
 };
 const key = (product: Product) => aliases[(product.name || product.displayName).toLowerCase().replace(/[^a-z0-9]/g, "")] || product.name || product._id;
 

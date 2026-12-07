@@ -3,16 +3,16 @@ const scene=(tag,title,body,image,screen=false)=>({tag,title,body,image,screen})
 const apps={
  sortnote:{name:'SortNote',accent:'#7b6ca8',bg:'#f6f0e5',music:'Reunion Familiar - Luna Cantina.mp3',hero:'/apps-art/sortnote-room-v1.webp',
  intro:[
-  scene('SortNote','Jot it down.','Capture a thought the moment it comes to you.','/apps-art/sortnote-room-v1.webp'),
-  scene('Quick capture','Start with one line.','Write a plan, a task, or a thought.','sortnote-home',true),
-  scene('On-device sorting','Find it in its place.','SortNote groups your notes as you save them.','sortnote-planner',true),
-  scene('Available on the web','Make room for ideas.','English, Japanese, Spanish, and Korean.','/apps-art/sortnote-feature-3.webp')],
+  scene('떠오른 생각을 바로 남기는 법','한 줄만 적어요.\n정리는 SortNote가.','복잡한 폴더 선택 없이 생각부터 가볍게 남겨요.','/apps-art/sortnote-room-v1.webp'),
+  scene('빠른 한 줄 입력','일정도, 할 일도,\n스치는 생각도.','하단 입력창에 떠오른 그대로 적어보세요.','sortnote-home',true),
+  scene('기기 안 자동 분류','저장하는 순간,\n제자리를 찾아요.','일정 · 할 일 · 아이디어 · 노트로 깔끔하게.','sortnote-planner',true),
+  scene('SortNote','한국어 · 영어 ·\n일본어 · 스페인어.','모바일과 웹 어디서나 생각을 이어가세요.','/apps-art/sortnote-feature-3.webp')],
  guide:[
-  scene('01 / Capture','Write a quick note.','Type a thought in the input at the bottom.','sortnote-home',true),
-  scene('02 / Plan','See what’s coming.','Find schedules and tasks in your planner.','sortnote-planner',true),
-  scene('03 / Ideas','Group related ideas.','Keep ideas in folders so you can build on them.','sortnote-idea',true),
-  scene('04 / Notes','Keep what matters.','Revisit reflections, moods, and journal entries.','sortnote-note',true),
-  scene('05 / History','Find a past thought.','Search your archive or opt in to AI organization.','sortnote-history',true)]},
+  scene('01 / 한 줄 기록','떠오른 생각을\n그대로 적어요.','하단 입력창에서 폴더 고민 없이 바로 저장해요.','sortnote-home',true),
+  scene('02 / 플래너','다가오는 일정과\n할 일을 한눈에.','캘린더와 타임라인으로 오늘의 흐름을 살펴봐요.','sortnote-planner',true),
+  scene('03 / 아이디어 폴더','관련된 생각은\n폴더별로 모아요.','대분류와 소분류 폴더에서 아이디어를 발전시켜요.','sortnote-idea',true),
+  scene('04 / 노트와 감정','기억하고 싶은\n순간을 남겨요.','성찰, 감정, 일기까지 기록에 맞는 화면으로.','sortnote-note',true),
+  scene('05 / 전체 기록 검색','지나간 메모도\n빠르게 다시 찾기.','검색으로 찾고, 원할 때만 AI 정리를 켜보세요.','sortnote-history',true)]},
  memogrip:{name:'MemoGrip',accent:'#84632e',bg:'#f6f0e5',music:'Toys Are Us - Blue Deer Studio.mp3',hero:'/apps-art/memogrip-room-v2.webp',
  intro:[
   scene('생각을 놓치지 않는 방법','떠오를 때,\n일단 적어요.','정리부터 고민하지 않아도 괜찮아요.','/apps-art/memogrip-room-v2.webp'),

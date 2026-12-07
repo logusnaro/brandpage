@@ -730,12 +730,19 @@
 .app-room-designed .app-download-label {
   display: none;
 }
+.app-room-designed.app-room-sortnote .app-room-scene::after {
+  background:
+    linear-gradient(90deg, #fbf8f2 0%, #fbf8f2ee 34%, #fbf8f2a8 48%, transparent 64%),
+    linear-gradient(0deg, #fbf8f2 0%, transparent 10%);
+}
+.app-room-designed .app-download-buttons > a,
 .app-room-designed .app-platform-planned {
   font-size: 17px;
   min-width: 205px;
   padding: 14px 22px;
   border-radius: 10px;
 }
+.app-room-designed .app-download-buttons > a small,
 .app-room-designed .app-platform-planned small {
   display: none;
 }
@@ -914,10 +921,15 @@
 .app-room-store-glyph {
   display: none;
 }
+.app-room-designed .app-download-buttons > a,
 .app-room-designed .app-platform-planned {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+}
+.app-room-designed .app-download-buttons > a {
+  justify-content: center;
+  gap: 10px;
 }
 .app-room-designed .app-room-store-glyph {
   display: inline-block;
@@ -947,6 +959,7 @@
   .app-room-designed .app-room-copy h1 {
     font-size: 42px;
   }
+  .app-room-designed .app-download-buttons > a,
   .app-room-designed .app-platform-planned {
     font-size: 14px;
     min-width: 170px;
@@ -1007,6 +1020,7 @@
     font-size: 15px;
     line-height: 1.7;
   }
+  .app-room-designed .app-download-buttons > a,
   .app-room-designed .app-platform-planned {
     font-size: 13px;
     min-width: 130px;

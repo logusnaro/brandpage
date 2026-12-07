@@ -1,19 +1,19 @@
 1
 00:00:00,000 --> 00:00:05,000
-Jot it down.
-Capture a thought the moment it comes to you.
+한 줄만 적어요. 정리는 SortNote가.
+복잡한 폴더 선택 없이 생각부터 가볍게 남겨요.
 
 2
 00:00:05,000 --> 00:00:10,000
-Start with one line.
-Write a plan, a task, or a thought.
+일정도, 할 일도, 스치는 생각도.
+하단 입력창에 떠오른 그대로 적어보세요.
 
 3
 00:00:10,000 --> 00:00:15,000
-Find it in its place.
-SortNote groups your notes as you save them.
+저장하는 순간, 제자리를 찾아요.
+일정 · 할 일 · 아이디어 · 노트로 깔끔하게.
 
 4
 00:00:15,000 --> 00:00:20,000
-Make room for ideas.
-English, Japanese, Spanish, and Korean.
+한국어 · 영어 · 일본어 · 스페인어.
+모바일과 웹 어디서나 생각을 이어가세요.

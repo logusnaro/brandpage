@@ -75,6 +75,13 @@ function neighborClips(hero: string): FilmClip[] {
     ? "sortnote"
     : /^\/apps-art\/(memogrip|goodgo|bookbap)-room-v[23]\.webp$/.exec(hero)?.[1];
   if (!app) return [];
+  const sortnoteUrls: Record<string, string> = {
+    intro: "https://youtu.be/c5NWluvvolc",
+    guide: "https://youtu.be/wfL2GMT1n7Q",
+    full: "https://youtu.be/kZlWw5vYjaM",
+    "vertical-intro": "https://youtube.com/shorts/MJwJLcNLn90",
+    "vertical-guide": "https://youtube.com/shorts/QBm_3VuIGdg",
+  };
   return [
     { kind: "intro", ko: "짧은 소개", en: "Short introduction", seconds: 20, aspect: "landscape" as const },
     { kind: "guide", ko: "기능 가이드", en: "Feature guide", seconds: 35, aspect: "landscape" as const },
@@ -84,7 +91,7 @@ function neighborClips(hero: string): FilmClip[] {
   ].map(({ kind, ko, en, seconds, aspect }) => ({
     _key: `${app}-${kind}`,
     titleI18n: { ko, en },
-    url: `/films/apps-2026-10-06/${app}-${kind}.mp4`,
+    url: app === "sortnote" ? sortnoteUrls[kind] : `/films/apps-2026-10-06/${app}-${kind}.mp4`,
     localPoster: `/films/apps-2026-10-06/${app}-${kind}-poster.jpg`,
     aspect,
     duration: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
@@ -304,7 +311,7 @@ function collectionArt(product: Product) {
   const name = (product.name || "").toLowerCase();
   const slug = isDayByBaby(product) ? "daybybaby" : ({ memo: "memogrip", allinmemo: "memogrip", readygo: "goodgo", innerbrary: "bookbap" } as Record<string, string>)[name] || name;
   if (slug === "memogrip") return { src: "/apps-art/memogrip-v2.webp", mascot: false };
-  return { src: ["daybybaby", "memogrip", "goodgo", "bookbap"].includes(slug) ? `/apps-art/${slug}-v1.webp` : productImage(product), mascot: false };
+  return { src: ["daybybaby", "memogrip", "goodgo", "bookbap", "sortnote"].includes(slug) ? `/apps-art/${slug}-v1.webp` : productImage(product), mascot: false };
 }
 
 function productAppIcon(product: Product) {
@@ -475,6 +482,7 @@ export function ProductShowcase({
   const memogrip = appSlug === "memogrip";
   const goodgo = appSlug === "goodgo";
   const callkeep = appSlug === "callkeep";
+  const sortnote = appSlug === "sortnote";
   const appIcon = productAppIcon(product);
   const designed = ppuri || Boolean(appSlug);
   const detail = product.detail;
@@ -538,7 +546,7 @@ export function ProductShowcase({
 
   return (
     <article
-      className={`app-room-service ${designed ? "app-room-designed" : ""} ${ppuri ? "app-room-ppuri" : "app-room-neighbor"} ${callkeep ? "app-room-callkeep" : ""}`}
+      className={`app-room-service ${designed ? "app-room-designed" : ""} ${ppuri ? "app-room-ppuri" : "app-room-neighbor"} ${callkeep ? "app-room-callkeep" : ""} ${sortnote ? "app-room-sortnote" : ""}`}
       aria-labelledby={`film-service-${index}`}
     >
       <section className="app-room-hero">
@@ -554,6 +562,10 @@ export function ProductShowcase({
                   ? locale === "ko"
                     ? "콜킵 캐릭터 케피, 이음, 다미"
                     : "CallKeep characters Kefi, Ieum and Dami"
+                : sortnote
+                  ? locale === "ko"
+                    ? "조약돌 logU 소티가 노트를 정리하는 책상"
+                    : "Sorty the pebble logU organizing notes at a sunlit desk"
                 : name + " logU"
             }
             fill
@@ -743,9 +755,6 @@ export function ProductShowcase({
                     ? "재생이 어려우면 아래 링크로 영상을 열어주세요."
                     : "If playback fails, open the video using the link below."}
                 </p>
-              ) : null}
-              {appSlug === "sortnote" && clip.url?.startsWith("/films/apps-2026-10-06/sortnote-") ? (
-                <small>Music: <a href="https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree by Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Edited for length and volume</small>
               ) : null}
               <div className="app-room-video-tools"><a
                 className="film-video-direct"

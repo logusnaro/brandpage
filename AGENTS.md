@@ -9,13 +9,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 <!-- LOGUS-CENTRAL-RULES: v2026-09-02 -->
-## logUs 중앙 운영 규칙 연결 (v2026-09-02)
+## 중앙 규칙
 
-작업 시작 전 아래 중앙 규칙을 반드시 읽는다.
+코드 작업 전 다음 문서를 읽고 적용한다.
 
-- `../../AGENTS.md`
-- `../../harness/START.md`
-- `../../02_shared/development/DEV-WORKFLOW.md`
-- `../../02_shared/data-platform/CURRENT-POLICY.md`
+- `../../AGENTS.md`, `../../harness/START.md`, `../../02_shared/development/DEV-WORKFLOW.md`
+- 데이터베이스·인증·권한·마이그레이션 작업일 때만 `../../02_shared/data-platform/CURRENT-POLICY.md`
 
-이 앱의 규칙은 중앙 규칙에 추가되는 프로젝트별 규칙이며, 중앙 안전·검증·승인 원칙을 낮추지 않는다. 기존 변경 파일은 덮어쓰거나 되돌리지 않고, 병합·배포·비용·제품 방향 변경은 파운더 승인 없이 실행하지 않는다.
+중앙 안전·검증 규칙을 따른다. 기존 변경은 보존하고 이번 작업분만 커밋한다. 병합·실서버 배포·비용·제품 방향 변경은 파운더의 명시 승인을 받는다.

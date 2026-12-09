@@ -14,13 +14,13 @@ const text = (ko: string, en: string): LocalizedText => ({ ko, en });
 const rooms: Record<string, Room> = {
   sortnote: {
     hero: "/apps-art/sortnote-room-v1.webp",
-    headline: text("한 줄만 적어요.\n정리는 SortNote가.", "Jot it down.\nSortNote sorts it out."),
+    headline: text("적기만 하면,\n정리는 SortNote가.", "Jot it down.\nSortNote sorts it out."),
     intro: text(
-      "한 줄을 적으면 기기에서 일정, 할 일, 아이디어, 노트로 자동 분류해요. 한국어·영어·일본어·스페인어를 지원합니다.",
+      "어떤 내용이든 적기만 하면, 기기에서 일정, 할 일, 아이디어, 노트로 자동 분류해요. 한국어·영어·일본어·스페인어를 지원합니다.",
       "Write a line and SortNote sorts it on your device into schedules, tasks, ideas, or notes. Available in English, Japanese, Spanish, and Korean.",
     ),
     videoHeading: text("소티와 함께\n만나보세요.", "Meet Sorty.\nWatch it sort."),
-    videoBody: text("한 줄을 적으면 일정, 할 일, 아이디어, 노트로 정리돼요. 소티와 함께 짧은 영상으로 확인해 보세요.", "Write one line and SortNote organizes it into schedules, tasks, ideas, or notes. Take a quick look with Sorty."),
+    videoBody: text("어떤 내용이든 적기만 하면, 일정, 할 일, 아이디어, 노트로 정리돼요. 소티와 함께 짧은 영상으로 확인해 보세요.", "Write one line and SortNote organizes it into schedules, tasks, ideas, or notes. Take a quick look with Sorty."),
     featureHeading: text("기록부터 정리까지", "From capture to clarity"),
     features: [
       { title: text("한 줄로 기록", "Capture in one line"), body: text("떠오르는 순간에 빠르게 남겨요.", "Write a quick note as soon as a thought comes to mind."), image: "/apps-art/sortnote-feature-1.webp" },

@@ -143,7 +143,7 @@ export function AppDetail({
         <section className="app-room-related">
           <h2>
             {locale === "ko"
-              ? "이웃의 logU도 만나보세요."
+              ? "logUs 마을의 다른 친구들도 만나보아요."
               : "Meet the neighbors."}
           </h2>
           <div className="app-room-neighbors">

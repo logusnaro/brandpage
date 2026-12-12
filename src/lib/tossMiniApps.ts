@@ -20,5 +20,5 @@ function miniApp(name: string, ko: string, en: string, description: string, engl
 
 export const tossMiniApps = [
   miniApp("whentogo", "언제나가", "When to Go", "약속 시각에서 거꾸로 계산해 준비할 때와 나갈 때를 알려줘요.", "Work back from your appointment to see when to get ready and leave.", 6),
-  miniApp("calllist", "콜리스트", "Call List", "통화 결과를 남기고 다시 연락할 사람만 모아봐요.", "Record call outcomes and see who needs a call back.", 7),
+  miniApp("calllist", "콜리스트", "Call List", "전화할 곳을 모아 한 곳씩 걸고 통화 결과를 남겨요.", "Make a list, call each number and record the results.", 7),
 ];

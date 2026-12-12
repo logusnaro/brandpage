@@ -22,10 +22,10 @@ const rooms: Record<string, Room> = {
   },
   calllist: {
     hero: "/apps-art/calllist/logu.png",
-    headline: text("다음엔 누구에게\n전화할 차례죠?", "Who should I\ncall next?"),
-    intro: text("이름과 번호를 추가하고 통화 결과를 기록하세요. 부재중과 다시 연락할 사람만 골라볼 수 있어요. 기록은 이 기기에만 저장돼요.", "Add a name and number, then log the outcome. Filter missed calls and follow-ups. Records stay on this device."),
-    videoHeading: text("다시 걸 전화만 모아봐요.", "Find your follow-ups."),
-    videoBody: text("연락처 추가부터 부재중 기록까지 함께 해봐요.", "Add a contact and mark a missed call."),
+    headline: text("여러 곳에 전화할 때,\n한 곳씩 차근차근.", "Many calls to make?\nTake them one at a time."),
+    intro: text("이사 견적을 알아볼 때, 회식 장소를 정할 때, 모임 멤버들에게 연락할 때. 전화할 곳을 쭉 등록하고 한 곳씩 전화하며 답변을 남겨보세요. 기록은 이 기기에만 저장돼요.", "Getting moving quotes, finding a restaurant for a team dinner, or calling club members? Make a list, call each number and jot down what you hear. Records stay on this device."),
+    videoHeading: text("이사업체 세 곳에 견적 묻기", "Get quotes from three movers"),
+    videoBody: text("업체를 등록하고 한 곳씩 전화해 보세요. 견적과 포함 항목을 적고, 전화를 받지 않은 곳만 다시 찾아봐요.", "List the movers, call each one and note the price and what it covers. Then filter for those who didn’t pick up."),
     featureHeading: text("연락 관리", "Calls"), features: [],
   },
   sortnote: {

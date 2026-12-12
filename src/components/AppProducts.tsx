@@ -305,7 +305,7 @@ function collectionArt(product: Product) {
     return { src: "/apps-art/goodgo-v1.webp", mascot: false };
   }
   if (rawName === "callkeep") {
-    return { src: "/apps-art/callkeep-characters-phone-concept.png", mascot: false };
+    return { src: "/apps-art/callkeep-card-v1.webp", mascot: false };
   }
   if (product.mascotImage?.asset) return { src: urlFor(product.mascotImage).width(1000).url(), mascot: true };
   if (product.homeScreen?.asset || product.screenshot?.asset) return { src: productImage(product), mascot: false };
@@ -482,7 +482,7 @@ export function ProductShowcase({
   const name = productName(product, locale);
   const room = appRoom(product);
   const appSlug = /^\/apps-art\/(memogrip|goodgo|bookbap)-room-v[23]\.webp$/.exec(room.hero)?.[1]
-    || (room.hero === "/apps-art/callkeep-characters-phone-concept.png" ? "callkeep" : undefined)
+    || (room.hero === "/apps-art/callkeep-room-v1.webp" ? "callkeep" : undefined)
     || (room.hero === "/apps-art/sortnote-room-v1.webp" ? "sortnote" : undefined);
   const memogrip = appSlug === "memogrip";
   const goodgo = appSlug === "goodgo";
@@ -566,8 +566,8 @@ export function ProductShowcase({
                   : "Ppuri in a warm little nursery"
                 : callkeep
                   ? locale === "ko"
-                    ? "콜킵 캐릭터 케피, 이음, 다미"
-                    : "CallKeep characters Kefi, Ieum and Dami"
+                    ? "연락처 카드를 든 콜킵의 케피"
+                    : "CallKeep’s Kefi holding a contact card"
                 : sortnote
                   ? locale === "ko"
                     ? "조약돌 logU 소티가 노트를 정리하는 책상"

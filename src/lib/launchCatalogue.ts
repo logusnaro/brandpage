@@ -45,7 +45,7 @@ export const launchCatalogue: Product[] = [
     description: "Organize project calls, outcomes and follow-ups in one place.",
     descriptionI18n: { ko: "프로젝트별 연락 대상과 통화 결과, 다음 할 일을 한곳에서 정리해요.", en: "Organize people to call, call outcomes and follow-ups by project." },
     categoryI18n: { ko: "연락 관리", en: "Call follow-up" },
-    localImage: "/apps-art/callkeep-characters-phone-concept.png",
+    localImage: "/apps-art/callkeep-card-v1.webp",
     platforms: [],
   },
   {

@@ -241,7 +241,7 @@ const rooms: Record<string, Room> = {
     ],
   },
   callkeep: {
-    hero: "/apps-art/callkeep-characters-phone-concept.png",
+    hero: "/apps-art/callkeep-room-v1.webp",
     headline: text(
       "전화할 사람도,\n다음 할 일도 한곳에.",
       "People to call.\nNext steps, together.",

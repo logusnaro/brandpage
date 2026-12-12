@@ -1,3 +1,4 @@
+import { tossMiniApps } from "./tossMiniApps";
 import type { Product } from "@/sanity/lib/types";
 
 // Founder-approved launch lineup. Published CMS records take precedence; DayByBaby stays listed while marked as preparing.
@@ -73,6 +74,8 @@ for (const product of launchCatalogue) {
     { _key: "ios", platform: "ios", status: "planned", ...(dayByBaby ? {} : { noteI18n: { ko: "2027년 초 목표", en: "Targeting early 2027" } }) },
   ];
 }
+
+launchCatalogue.push(...tossMiniApps);
 
 const aliases: Record<string, string> = {
   bebe: "daybybaby", daybybaby: "daybybaby",

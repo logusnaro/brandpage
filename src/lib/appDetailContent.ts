@@ -12,6 +12,22 @@ type Room = {
 };
 const text = (ko: string, en: string): LocalizedText => ({ ko, en });
 const rooms: Record<string, Room> = {
+  whentogo: {
+    hero: "/apps-art/whentogo/logu.png",
+    headline: text("몇 시부터 준비하면\n늦지 않을까요?", "When should I\nget ready?"),
+    intro: text("약속 시각과 이동·준비·여유 시간을 입력하세요. 준비 시작과 출발 시각을 한눈에 보고 카운트다운을 켤 수 있어요.", "Enter your appointment, travel time, prep time and buffer. See when to start and leave, then start the countdown."),
+    videoHeading: text("오후 6시 약속이라면?", "Meeting at six?"),
+    videoBody: text("준비부터 출발까지, 예시로 따라 해 보세요.", "Follow a sample plan from getting ready to leaving."),
+    featureHeading: text("시간 계산", "Timing"), features: [],
+  },
+  calllist: {
+    hero: "/apps-art/calllist/logu.png",
+    headline: text("다음엔 누구에게\n전화할 차례죠?", "Who should I\ncall next?"),
+    intro: text("이름과 번호를 추가하고 통화 결과를 기록하세요. 부재중과 다시 연락할 사람만 골라볼 수 있어요. 기록은 이 기기에만 저장돼요.", "Add a name and number, then log the outcome. Filter missed calls and follow-ups. Records stay on this device."),
+    videoHeading: text("다시 걸 전화만 모아봐요.", "Find your follow-ups."),
+    videoBody: text("연락처 추가부터 부재중 기록까지 함께 해봐요.", "Add a contact and mark a missed call."),
+    featureHeading: text("연락 관리", "Calls"), features: [],
+  },
   sortnote: {
     hero: "/apps-art/sortnote-room-v1.webp",
     headline: text("적기만 하면,\n정리는 SortNote가.", "Jot it down.\nSortNote sorts it out."),

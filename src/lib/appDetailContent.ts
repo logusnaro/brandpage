@@ -12,6 +12,22 @@ type Room = {
 };
 const text = (ko: string, en: string): LocalizedText => ({ ko, en });
 const rooms: Record<string, Room> = {
+  whentogo: {
+    hero: "/apps-art/whentogo/logu.png",
+    headline: text("몇 시부터 준비하면\n늦지 않을까요?", "When should I\nget ready?"),
+    intro: text("약속 시각과 이동·준비·여유 시간을 입력하세요. 준비 시작과 출발 시각을 한눈에 보고 카운트다운을 켤 수 있어요.", "Enter your appointment, travel time, prep time and buffer. See when to start and leave, then start the countdown."),
+    videoHeading: text("오후 6시 약속이라면?", "Meeting at six?"),
+    videoBody: text("준비부터 출발까지, 예시로 따라 해 보세요.", "Follow a sample plan from getting ready to leaving."),
+    featureHeading: text("시간 계산", "Timing"), features: [],
+  },
+  calllist: {
+    hero: "/apps-art/calllist/logu.png",
+    headline: text("여러 곳에 전화할 때,\n한 곳씩 차근차근.", "Many calls to make?\nTake them one at a time."),
+    intro: text("이사 견적을 알아볼 때, 회식 장소를 정할 때, 모임 멤버들에게 연락할 때. 전화할 곳을 쭉 등록하고 한 곳씩 전화하며 답변을 남겨보세요. 기록은 이 기기에만 저장돼요.", "Getting moving quotes, finding a restaurant for a team dinner, or calling club members? Make a list, call each number and jot down what you hear. Records stay on this device."),
+    videoHeading: text("이사업체 세 곳에 견적 묻기", "Get quotes from three movers"),
+    videoBody: text("업체를 등록하고 한 곳씩 전화해 보세요. 견적과 포함 항목을 적고, 전화를 받지 않은 곳만 다시 찾아봐요.", "List the movers, call each one and note the price and what it covers. Then filter for those who didn’t pick up."),
+    featureHeading: text("연락 관리", "Calls"), features: [],
+  },
   sortnote: {
     hero: "/apps-art/sortnote-room-v1.webp",
     headline: text("적기만 하면,\n정리는 SortNote가.", "Jot it down.\nSortNote sorts it out."),
@@ -225,7 +241,7 @@ const rooms: Record<string, Room> = {
     ],
   },
   callkeep: {
-    hero: "/apps-art/callkeep-characters-phone-concept.png",
+    hero: "/apps-art/callkeep-room-v1.webp",
     headline: text(
       "전화할 사람도,\n다음 할 일도 한곳에.",
       "People to call.\nNext steps, together.",

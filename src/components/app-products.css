@@ -221,3 +221,12 @@
   .app-card-art img { transition: none; }
   .app-card:is(:hover,:focus-visible) .app-card-art img { transform: none; }
 }
+
+.toss-mini { margin-top: clamp(40px,6vw,88px); }
+.toss-mini h2 { font-size: clamp(24px,3vw,42px); margin: 0 0 24px; letter-spacing: -.04em; }
+.toss-mini .app-card-art, .toss-detail .app-room-scene { background: radial-gradient(ellipse at center,#fffdf6,#dfedff); }
+.toss-mini .app-card:nth-child(2) .app-card-art { background: radial-gradient(ellipse at center,#fffdf6,#d3efdc); }
+.toss-mini .app-card-art img, .app-room-service.toss-detail .app-room-scene img { object-fit: contain; object-position: center; }
+@media (min-width: 761px) {
+  .app-room-service.toss-detail .app-room-scene img { padding-left: 48%; }
+}

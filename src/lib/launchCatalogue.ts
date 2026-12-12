@@ -1,3 +1,4 @@
+import { tossMiniApps } from "./tossMiniApps";
 import type { Product } from "@/sanity/lib/types";
 
 // Founder-approved launch lineup. Published CMS records take precedence; DayByBaby stays listed while marked as preparing.
@@ -44,7 +45,7 @@ export const launchCatalogue: Product[] = [
     description: "Organize project calls, outcomes and follow-ups in one place.",
     descriptionI18n: { ko: "프로젝트별 연락 대상과 통화 결과, 다음 할 일을 한곳에서 정리해요.", en: "Organize people to call, call outcomes and follow-ups by project." },
     categoryI18n: { ko: "연락 관리", en: "Call follow-up" },
-    localImage: "/apps-art/callkeep-characters-phone-concept.png",
+    localImage: "/apps-art/callkeep-card-v1.webp",
     platforms: [],
   },
   {
@@ -73,6 +74,8 @@ for (const product of launchCatalogue) {
     { _key: "ios", platform: "ios", status: "planned", ...(dayByBaby ? {} : { noteI18n: { ko: "2027년 초 목표", en: "Targeting early 2027" } }) },
   ];
 }
+
+launchCatalogue.push(...tossMiniApps);
 
 const aliases: Record<string, string> = {
   bebe: "daybybaby", daybybaby: "daybybaby",

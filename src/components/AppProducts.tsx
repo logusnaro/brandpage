@@ -1,5 +1,6 @@
 "use client";
 
+import { isMiniApp } from "@/lib/tossMiniApps";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -304,7 +305,7 @@ function collectionArt(product: Product) {
     return { src: "/apps-art/goodgo-v1.webp", mascot: false };
   }
   if (rawName === "callkeep") {
-    return { src: "/apps-art/callkeep-characters-phone-concept.png", mascot: false };
+    return { src: "/apps-art/callkeep-card-v1.webp", mascot: false };
   }
   if (product.mascotImage?.asset) return { src: urlFor(product.mascotImage).width(1000).url(), mascot: true };
   if (product.homeScreen?.asset || product.screenshot?.asset) return { src: productImage(product), mascot: false };
@@ -315,6 +316,7 @@ function collectionArt(product: Product) {
 }
 
 function productAppIcon(product: Product) {
+  if (isMiniApp(product)) return "/apps-art/" + product.name + "/icon.png";
   if (isDayByBaby(product)) return "/apps-art/daybybaby-app-icon.png";
 
   const rawName = (product.name || product.displayName).toLowerCase().replace(/[^a-z]/g, "");
@@ -332,7 +334,33 @@ function productAppIcon(product: Product) {
   return slug ? `/apps-art/${slug}-app-icon.png` : null;
 }
 
-export function ProductCollection({ products, locale, limit, village = false, copy, villageImage }: { products: Product[]; locale: Locale; limit?: number; village?: boolean; copy?: CinemaCopy; villageImage?: SanityImage }) {
+export function ProductCollection({ products: allProducts, locale, limit, village = false, copy, villageImage }: { products: Product[]; locale: Locale; limit?: number; village?: boolean; copy?: CinemaCopy; villageImage?: SanityImage }) {
+  const products = allProducts.filter(item => !isMiniApp(item));
+  const minis = allProducts.filter(isMiniApp);
+  const renderCard = (product: Product, index: number) => {
+    const ppuri = isDayByBaby(product);
+    const name = productName(product, locale);
+    const art = isMiniApp(product) ? { src: appRoom(product).hero, mascot: false } : collectionArt(product);
+    const icon = productAppIcon(product);
+    return (
+      <Link className={`app-card app-palette-${index % 4}`} key={product._id} href={productPath(product, locale)}>
+        <div className={`app-card-art ${art.mascot ? "has-mascot" : ""}`}>
+          <Image src={art.src} alt={ppuri ? locale === "ko" ? "아기 logU 푸리의 따뜻한 육아 공간" : "Ppuri's warm nursery" : `${name} logU`} fill sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 32vw" />
+        </div>
+        <div className="app-card-info">
+          <div className="app-card-summary">
+            <span className="app-card-icon" aria-hidden="true">{icon ? <Image src={icon} alt="" width={48} height={48} /> : product.appIcon?.asset ? <Image src={urlFor(product.appIcon).width(96).height(96).url()} alt="" width={48} height={48} /> : ppuri ? <Image src="/apps-art/daybybaby-app-icon.png" alt="" width={48} height={48} /> : <span>{name.charAt(0)}</span>}</span>
+            <div className="app-card-name">
+              <h3>{name}</h3>
+              <p>{localized(product.shortDescriptionI18n, locale, localized(product.descriptionI18n, locale, product.description))}</p>
+            </div>
+            <span className="app-card-arrow" aria-hidden="true">→</span>
+          </div>
+          <ProductPlatforms product={product} locale={locale} />
+        </div>
+      </Link>
+    );
+  };
   const shown = limit ? products.slice(0, limit) : products;
   const panorama = homepageImage(villageImage, "/apps-art/village-v1.webp");
   const upcomingCount = products.length >= 4 ? Math.max(0, 6 - products.length) : 0;
@@ -347,30 +375,7 @@ export function ProductCollection({ products, locale, limit, village = false, co
         <Link href={`/apps?lang=${locale}`}>{locale === "ko" ? "모든 앱 보기" : "Explore all apps"} <span aria-hidden="true">↗</span></Link>
       </div>}
       <div className="app-card-grid" id={village ? "app-collection" : undefined}>
-        {shown.map((product, index) => {
-          const ppuri = isDayByBaby(product);
-          const name = productName(product, locale);
-          const art = collectionArt(product);
-          const icon = productAppIcon(product);
-          return (
-            <Link className={`app-card app-palette-${index % 4}`} key={product._id} href={productPath(product, locale)}>
-              <div className={`app-card-art ${art.mascot ? "has-mascot" : ""}`}>
-                <Image src={art.src} alt={ppuri ? locale === "ko" ? "아기 logU 푸리의 따뜻한 육아 공간" : "Ppuri's warm nursery" : `${name} logU`} fill sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 32vw" />
-              </div>
-              <div className="app-card-info">
-                <div className="app-card-summary">
-                  <span className="app-card-icon" aria-hidden="true">{icon ? <Image src={icon} alt="" width={48} height={48} /> : product.appIcon?.asset ? <Image src={urlFor(product.appIcon).width(96).height(96).url()} alt="" width={48} height={48} /> : ppuri ? <Image src="/apps-art/daybybaby-app-icon.png" alt="" width={48} height={48} /> : <span>{name.charAt(0)}</span>}</span>
-                  <div className="app-card-name">
-                    <h3>{name}</h3>
-                    <p>{localized(product.shortDescriptionI18n, locale, localized(product.descriptionI18n, locale, product.description))}</p>
-                  </div>
-                  <span className="app-card-arrow" aria-hidden="true">→</span>
-                </div>
-                <ProductPlatforms product={product} locale={locale} />
-              </div>
-            </Link>
-          );
-        })}
+        {shown.map(renderCard)}
         {Array.from({ length: upcomingCount }, (_, index) => (
           <article className="app-card app-card-upcoming" key={`upcoming-${index}`} aria-label={locale === "ko" ? "새로운 앱 준비 중" : "A new app is coming"}>
             <div className="app-card-art">
@@ -401,11 +406,11 @@ export function ProductCollection({ products, locale, limit, village = false, co
       </div>
       {village ? <div className="app-neighborhood-growing"><span aria-hidden="true">✦</span><p>{localized(copy?.growingNote, locale, locale === "ko" ? "작은 세계는 계속 자랍니다." : "Our little worlds keep growing.")}</p><Link href={`/apps?lang=${locale}`}>{localized(copy?.appsMore, locale, locale === "ko" ? "모든 앱 보기" : "All apps")} ↗</Link></div> : null}
       {limit && products.length > limit ? <Link className="app-collection-more" href={`/apps?lang=${locale}`}>{locale === "ko" ? "나머지 앱 모두 보기" : "See the full collection"} ↗</Link> : null}
-      {products.length >= 4 ? (
-        <aside className="app-platform-roadmap">
-          <span>APPS IN TOSS</span>
-          <p>{localized(copy?.platformRoadmap, locale, locale === "ko" ? "일부 기능은 앱인토스 미니앱으로도 찾아갈 예정이에요. 전체 앱과 제공 범위가 다르며, 앱별 기능과 일정은 확정 후 안내합니다." : "Selected features are planned as mini-apps in Toss. Their scope differs from the full apps; supported features and timing will be announced when confirmed.")}</p>
-        </aside>
+      {minis.length ? (
+        <section className="toss-mini" id="apps-in-toss">
+          <h2>{locale === "ko" ? "앱인토스 미니앱" : "Apps in Toss"}</h2>
+          <div className="app-card-grid">{minis.map(renderCard)}</div>
+        </section>
       ) : null}
     </div>
   );
@@ -477,14 +482,15 @@ export function ProductShowcase({
   const name = productName(product, locale);
   const room = appRoom(product);
   const appSlug = /^\/apps-art\/(memogrip|goodgo|bookbap)-room-v[23]\.webp$/.exec(room.hero)?.[1]
-    || (room.hero === "/apps-art/callkeep-characters-phone-concept.png" ? "callkeep" : undefined)
+    || (room.hero === "/apps-art/callkeep-room-v1.webp" ? "callkeep" : undefined)
     || (room.hero === "/apps-art/sortnote-room-v1.webp" ? "sortnote" : undefined);
   const memogrip = appSlug === "memogrip";
   const goodgo = appSlug === "goodgo";
   const callkeep = appSlug === "callkeep";
   const sortnote = appSlug === "sortnote";
   const appIcon = productAppIcon(product);
-  const designed = ppuri || Boolean(appSlug);
+  const mini = isMiniApp(product);
+  const designed = mini || ppuri || Boolean(appSlug);
   const detail = product.detail;
   const hero = callkeep
     ? room.hero
@@ -522,7 +528,7 @@ export function ProductShowcase({
   const source = clip ? resolveClipSource(clip.url) : null;
   const poster = clip?.poster?.asset
     ? urlFor(clip.poster).width(1280).url()
-    : clip?.localPoster || room.hero;
+    : clip?.localPoster || (mini ? "/apps-art/" + product.name + "/poster.jpg" : room.hero);
   const play = locale === "ko" ? "영상 재생" : "Play video";
   const open =
     locale === "ko" ? "영상 새 창에서 보기" : "Open video in a new tab";
@@ -546,7 +552,7 @@ export function ProductShowcase({
 
   return (
     <article
-      className={`app-room-service ${designed ? "app-room-designed" : ""} ${ppuri ? "app-room-ppuri" : "app-room-neighbor"} ${callkeep ? "app-room-callkeep" : ""} ${sortnote ? "app-room-sortnote" : ""}`}
+      className={`app-room-service ${mini ? "toss-detail" : ""} ${designed ? "app-room-designed" : ""} ${ppuri ? "app-room-ppuri" : "app-room-neighbor"} ${callkeep ? "app-room-callkeep" : ""} ${sortnote ? "app-room-sortnote" : ""}`}
       aria-labelledby={`film-service-${index}`}
     >
       <section className="app-room-hero">
@@ -560,8 +566,8 @@ export function ProductShowcase({
                   : "Ppuri in a warm little nursery"
                 : callkeep
                   ? locale === "ko"
-                    ? "콜킵 캐릭터 케피, 이음, 다미"
-                    : "CallKeep characters Kefi, Ieum and Dami"
+                    ? "연락처 카드를 든 콜킵의 케피"
+                    : "CallKeep’s Kefi holding a contact card"
                 : sortnote
                   ? locale === "ko"
                     ? "조약돌 logU 소티가 노트를 정리하는 책상"
@@ -632,7 +638,7 @@ export function ProductShowcase({
           {productDownloads(product).length > 0 &&
           productDownloads(product).every((item) => !item.url) ? (
             <p className="app-room-launch-note">
-              {ppuri
+              {mini ? (locale === "ko" ? "공개 후 토스에서 바로 열 수 있어요." : "Open in Toss once available.") : ppuri
                 ? locale === "ko"
                   ? "서비스 준비 후 다운로드 링크를 안내합니다."
                   : "Download links will appear when the service is ready."

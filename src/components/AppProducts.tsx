@@ -283,7 +283,14 @@ export function ProductCollectionHeader({ locale, directory = false, description
         <h3>{localized(copy?.productTitle, locale, locale === "ko" ? "저마다의 하루, 저마다의 logU." : "Different days. Different logU.")}</h3>
         <p>{description || localized(copy?.appsDescription, locale, locale === "ko" ? "작은 순간들이 모여, 더 따뜻한 하루가 됩니다." : "Little moments, together. A warmer everyday life.")}</p>
       </div>
-      <Link className="app-neighborhood-all" href={directory ? "#app-collection" : `/apps?lang=${locale}`}>{localized(copy?.appsMore, locale, locale === "ko" ? "모든 앱 보기" : "Explore all apps")} <span aria-hidden="true">↗</span></Link>
+      <div className="app-neighborhood-actions">
+        <Link className="app-neighborhood-all" href={directory ? "#app-collection" : `/apps?lang=${locale}`}>{localized(copy?.appsMore, locale, locale === "ko" ? "모든 앱 보기" : "Explore all apps")} <span aria-hidden="true">↗</span></Link>
+        {!directory ? <Link className="app-neighborhood-game" href={`/mini-game?lang=${locale}`}>
+          <span className="app-neighborhood-game-icon" aria-hidden="true">✦</span>
+          {locale === "ko" ? "미니게임" : "Mini game"}
+          <span aria-hidden="true">↗</span>
+        </Link> : null}
+      </div>
     </div>
   );
 }

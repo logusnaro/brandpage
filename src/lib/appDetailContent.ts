@@ -96,47 +96,47 @@ const rooms: Record<string, Room> = {
   memogrip: {
     hero: "/apps-art/memogrip-room-v3.webp",
     headline: text(
-      "떠오른 생각은 가볍게.\n다시 찾을 때는 선명하게.",
-      "Catch a thought.\nFind it when you need it.",
+      "한 줄만 적으면,\n폴더별로 깔끔하게.",
+      "Jot one line.\nSorted into your folders.",
     ),
     intro: text(
-      "메모는 자유롭게 남기고, 흩어진 생각은 분류와 동기화로 모아두세요.",
-      "Write freely. Bring scattered thoughts together with classification and sync.",
+      "일정·생활·아이디어 기본 폴더와 다단계 하위 폴더, #태그로 생각을 구조화하는 메모 워크스페이스입니다.",
+      "A folder-and-tag memo workspace powered by collapsible split rails, drag-and-drop, and AI auto-sorting.",
     ),
     videoHeading: text(
-      "메모의 하루를\n만나보세요.",
-      "See a day\nof little thoughts.",
+      "새로워진 MemoGrip 2.0을\n만나보세요.",
+      "Meet the new\nMemoGrip 2.0.",
     ),
     videoBody: text(
-      "생각을 남기고 다시 찾는 흐름을 소개해요.",
-      "Discover the journey from capturing a thought to finding it again.",
+      "한 줄 기록부터 분할 폴더·드래그 정리·#태그 탐색까지 살펴보세요.",
+      "See one-line capture, split-rail folders, drag-and-drop, and #tag browsing in action.",
     ),
     featureHeading: text(
-      "생각은 자유롭게, 기록은 가지런히.",
-      "Free-flowing thoughts. A little more order.",
+      "생각은 빠르게, 폴더는 정교하게.",
+      "Fast capture. Structured folders.",
     ),
     features: [
       {
-        title: text("자유로운 메모", "Write freely"),
+        title: text("한 줄 입력 · AI 폴더 정리", "One-line capture & AI folder sort"),
         body: text(
-          "형식에 얽매이지 않고 떠오른 생각부터 남겨요.",
-          "Capture what comes to mind without a rigid format.",
+          "분류 고민 없이 바로 적으면 AI가 내 다단계 폴더 경로의 의미를 파악해 자동 정리해요.",
+          "Write without sorting first—AI understands your nested folder tree and files each memo automatically.",
         ),
         image: "/apps-art/memogrip-feature-1-v2.webp",
       },
       {
-        title: text("분류를 도와주는 AI", "A hand with classification"),
+        title: text("분할 폴더 · 드래그 · #태그", "Split-rail folders, drag-drop & #tags"),
         body: text(
-          "규칙과 AI로 큰 분류를 돕고, 세부 분류는 내 방식대로.",
-          "Rules and AI help with main categories. Keep subcategories your own.",
+          "좌우 분할 레일에서 폴더를 접고 펼치며 드래그로 옮기고, #태그로 폴더를 가로질러 모아보세요.",
+          "Collapse or expand your folder rail, drag memos directly into place, and browse #tags across every folder.",
         ),
         image: "/apps-art/memogrip-feature-2.webp",
       },
       {
-        title: text("PC와 Android에서", "Across PC and Android"),
+        title: text("로컬 무료 · 4개 언어 · 3가지 테마", "Local-first, 4 languages & 3 themes"),
         body: text(
-          "같은 계정으로 메모를 이어가세요.",
-          "Continue your notes with the same account.",
+          "로그인 없이 기기에서 무료로 시작하고, 쿨 페이퍼·미스트·CLI 터미널 테마를 취향대로 골라 쓰세요.",
+          "Start free offline on your device in 4 languages, with Cool Paper, Mist Forest, and Pro CLI Terminal themes.",
         ),
         image: "/apps-art/memogrip-feature-3.webp",
       },

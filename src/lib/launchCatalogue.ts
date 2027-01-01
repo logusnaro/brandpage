@@ -7,9 +7,9 @@ export const launchCatalogue: Product[] = [
   {
     _id: "catalogue-memogrip", name: "memogrip", displayName: "MemoGrip",
     status: "published", sortOrder: 0,
-    description: "Capture your thoughts and organize your notes.",
-    descriptionI18n: { ko: "흘러가는 생각을 붙잡고, 흩어진 메모를 정리해요.", en: "Capture passing thoughts and bring scattered notes together." },
-    categoryI18n: { ko: "메모 · 정리", en: "Notes & organization" },
+    description: "Jot one line and organize across nested folders and #tags.",
+    descriptionI18n: { ko: "한 줄만 적으면 AI가 내 폴더에 정리해요. 분할 폴더·드래그·#태그 메모 워크스페이스.", en: "Jot one line and let AI organize across nested folders and #tags." },
+    categoryI18n: { ko: "폴더 · 태그 메모", en: "Folder & tag notes" },
     localImage: "/story/intro/intro-03-daughter-study-v2.webp",
     platforms: [],
   },
